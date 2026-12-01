@@ -127,7 +127,7 @@ export default function BookingDetail({ id }: { id: string }) {
         </div>
       </section>
       <ErrorBox error={actError} />
-      {s === 'cancellation_requested' ? <div className="note">The customer asked to cancel. Under the policy they are due {b.cancellationPolicy.percent}% of what they paid ({gbp(b.cancellationPolicy.refundPence)}) since the booking is {b.cancellationPolicy.hoursAhead} hours away. Cancel, then refund from the payments list.</div> : null}
+      {s === 'cancellation_requested' ? <div className="note">The customer asked to cancel. Under the policy they are due {b.cancellationPolicy.percent}% of what they paid ({gbp(b.cancellationPolicy.refundPence)}) because they asked {b.cancellationPolicy.hoursAhead} hours before the start{b.cancellationPolicy.requestedAt ? ` (on ${new Date(b.cancellationPolicy.requestedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })})` : ''}. Cancel, then refund from the payments list.</div> : null}
       {b.cancelReason && closed ? <div className="note">Reason: {b.cancelReason}</div> : null}
       {f.creditPence ? <div className="note">The customer has paid {gbp(f.creditPence)} more than the booking total. Refund the difference from the payments list.</div> : null}
       {b.extensions.filter((x) => x.status === 'requested').map((x) => (
