@@ -28,7 +28,7 @@ export type Detail = {
   payments: Payment[];
   refunds: { id: string; paymentId: string; amountPence: number; reason: string | null; status: string; createdAt: string }[];
   driverAssignments: { id: string; driverName: string; active: boolean; createdAt: string; endedAt: string | null; endedReason: string | null }[];
-  cancellationPolicy: { percent: number; refundPence: number; hoursAhead: number };
+  cancellationPolicy: { percent: number; refundPence: number; hoursAhead: number; requestedAt: string | null };
   finance: Finance; charges: Charge[]; invoices: Doc[]; defaultDeliveryRatePence: number;
   order: OrderInfo; extensions: Extension[];
   /** The self-drive driver's details and licence, when any car in the order is booked without a driver. */
