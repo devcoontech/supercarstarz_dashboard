@@ -191,6 +191,8 @@ a { color: var(--gold); text-decoration: none; }
 .badge.warn { color: var(--gold); background: var(--gold-soft); border-color: rgba(255, 196, 31, 0.3); }
 .badge.bad { color: var(--bad); background: rgba(255, 107, 94, 0.1); border-color: rgba(255, 107, 94, 0.3); }
 .badge.info { color: var(--info); background: rgba(122, 184, 255, 0.1); border-color: rgba(122, 184, 255, 0.3); }
+.stars { display: inline-flex; gap: 2px; color: var(--text-mute); }
+.stars .on { color: var(--gold); fill: var(--gold); }
 .badge.mute { color: var(--text-dim); background: var(--glass); border-color: var(--line-strong); }
 
 .table-wrap { overflow-x: auto; margin: 0 -22px -22px; }

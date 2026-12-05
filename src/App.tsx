@@ -1,4 +1,4 @@
-import { FiBarChart2, FiCalendar, FiClipboard, FiCreditCard, FiGrid, FiPackage, FiPercent, FiSettings, FiStar, FiTruck, FiUser, FiUsers } from 'react-icons/fi';
+import { FiBarChart2, FiCalendar, FiClipboard, FiCreditCard, FiGrid, FiMessageSquare, FiPackage, FiPercent, FiSettings, FiStar, FiTruck, FiUser, FiUsers } from 'react-icons/fi';
 import { useEffect, useState } from 'react';
 import { useApi } from './lib/api';
 import { useAuth } from './features/auth/auth';
@@ -19,6 +19,7 @@ import Offers from './features/offers/Offers';
 import Overview from './features/overview/Overview';
 import Payments from './features/payments/Payments';
 import Reports from './features/reports/Reports';
+import Reviews from './features/reviews/Reviews';
 import Settings from './features/settings/Settings';
 import VehicleEditor from './features/vehicles/VehicleEditor';
 import Vehicles from './features/vehicles/Vehicles';
@@ -34,6 +35,7 @@ const titles: Record<string, [string, string]> = {
   payments: ['Payments', 'Money in, refunds and reconciliation'],
   offers: ['Offers', 'Discounts and coupon codes'],
   customers: ['Customers', 'People who have booked with you'],
+  reviews: ['Reviews', 'Choose which customer reviews are shown in the app and on the website'],
   reports: ['Reports', 'Figures for any period'],
   settings: ['Settings', 'Business details, booking rules, payments and email'],
 };
@@ -60,6 +62,8 @@ function Portal() {
   const { data: pending } = useApi<{ total: number }>(`/bookings?status=pending&limit=1&r=${page}/${id ?? ''}/${fresh}`);
   // Customers' extension requests need a decision too.
   const { data: extRequests } = useApi<{ items: unknown[] }>(`/extension-requests?r=${page}/${id ?? ''}/${fresh}`);
+  // New reviews waiting to be shown or hidden.
+  const { data: newReviews } = useApi<{ counts: { pending: number } }>(`/reviews?status=pending&limit=1&r=${page}/${id ?? ''}/${fresh}`);
   const nav: NavItem[] = [
     { key: 'overview', label: 'Overview', icon: FiGrid },
     { key: 'bookings', label: 'Bookings', icon: FiClipboard, count: (pending?.total ?? 0) + (extRequests?.items.length ?? 0) },
@@ -71,6 +75,7 @@ function Portal() {
     { key: 'payments', label: 'Payments', icon: FiCreditCard },
     { key: 'offers', label: 'Offers', icon: FiPercent },
     { key: 'customers', label: 'Customers', icon: FiUsers },
+    { key: 'reviews', label: 'Reviews', icon: FiMessageSquare, count: newReviews?.counts.pending ?? 0 },
     { key: 'reports', label: 'Reports', icon: FiBarChart2 },
     { key: 'settings', label: 'Settings', icon: FiSettings },
   ];
@@ -90,6 +95,7 @@ function Portal() {
       {page === 'payments' ? <Payments /> : null}
       {page === 'offers' ? <Offers /> : null}
       {page === 'customers' ? <Customers openId={id} /> : null}
+      {page === 'reviews' ? <Reviews /> : null}
       {page === 'reports' ? <Reports /> : null}
       {page === 'settings' ? <Settings /> : null}
       {!titles[page] ? <Overview /> : null}
