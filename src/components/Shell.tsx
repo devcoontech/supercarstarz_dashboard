@@ -1,13 +1,13 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import type { IconType } from 'react-icons';
-import { FiLogOut, FiMenu,FiMoon, FiSearch, FiSun } from 'react-icons/fi';
+import { FiKey, FiLogOut, FiMenu,FiMoon, FiSearch, FiSun } from 'react-icons/fi';
 import { initials } from '../lib/format';
 import { useTheme } from '../lib/theme';
 
 export type NavItem = { key: string; label: string; icon: IconType; count?: number };
 
 export function Shell({
-  portal, nav, active, onNavigate, title, sub, user, onSignOut, search, onSearch, actions, children,
+  portal, nav, active, onNavigate, title, sub, user, onSignOut, onChangePassword, search, onSearch, actions, children,
 }: {
   portal: string;
   nav: NavItem[];
@@ -17,6 +17,7 @@ export function Shell({
   sub?: string;
   user: { name: string; role: string };
   onSignOut: () => void;
+  onChangePassword?: () => void;
   search?: string;
   onSearch?: (q: string) => void;
   actions?: ReactNode;
@@ -53,7 +54,12 @@ export function Shell({
             <div className="strong" style={{ fontSize: 14 }}>{user.name}</div>
             <div className="muted small">{user.role}</div>
           </div>
-          <button className="icon-btn" style={{ width: 38, height: 38 }} onClick={onSignOut} aria-label="Sign out">
+          {onChangePassword ? (
+            <button className="icon-btn" style={{ width: 38, height: 38 }} onClick={() => { setMenuOpen(false); onChangePassword(); }} aria-label="Change password" title="Change password">
+              <FiKey size={16} />
+            </button>
+          ) : null}
+          <button className="icon-btn" style={{ width: 38, height: 38 }} onClick={onSignOut} aria-label="Sign out" title="Sign out">
             <FiLogOut size={16} />
           </button>
         </div>

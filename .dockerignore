@@ -6,3 +6,14 @@ dist
 *.tsbuildinfo
 *.log
 Dockerfile
+
+# AI tools, editors and test output: never part of the image
+.claude
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.cursor
+.aider*
+.vscode
+.idea
+coverage

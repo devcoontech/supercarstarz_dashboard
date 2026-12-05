@@ -72,7 +72,7 @@ export function Business({ s, onSaved }: { s: S; onSaved: () => void }) {
     <div className="bz">
       <div className="panel bz-head">
         <div className="bz-logo">{logoUrl ? <img src={logoUrl} alt={`${str('company.name')} logo`} /> : <FiImage size={26} />}</div>
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
           <h2 className="bz-title">Business details</h2>
           <div className="muted">Manage your business information and company profile. It appears on receipts, statements and customer emails.</div>
         </div>
