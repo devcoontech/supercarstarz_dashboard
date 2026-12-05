@@ -72,7 +72,7 @@ export function Business({ s, onSaved }: { s: S; onSaved: () => void }) {
     <div className="bz">
       <div className="panel bz-head">
         <div className="bz-logo">{logoUrl ? <img src={logoUrl} alt={`${str('company.name')} logo`} /> : <FiImage size={26} />}</div>
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
           <h2 className="bz-title">Business details</h2>
           <div className="muted">Manage your business information and company profile. It appears on receipts, statements and customer emails.</div>
         </div>
@@ -106,7 +106,7 @@ export function Business({ s, onSaved }: { s: S; onSaved: () => void }) {
             <TextField label="Contact number" value={str('company.supportPhone')} onChange={text('company.supportPhone')} placeholder="020 0000 0000" hint="Shown to customers" />
             <TextField label="Alternate number" value={str('company.altPhone')} onChange={text('company.altPhone')} placeholder="Optional" />
             <div className="full"><TextField label="Website" value={str('company.websiteUrl')} onChange={text('company.websiteUrl')} error={err('company.websiteUrl')} placeholder="https://yourcompany.com" hint="Linked from the buttons in customer emails" /></div>
-            <div className="full"><TextField label="Privacy policy link" value={str('company.privacyUrl')} onChange={text('company.privacyUrl')} error={err('company.privacyUrl')} placeholder="https://yourcompany.com/privacy" hint="Shown in the customer app. Google Play and the App Store require a published privacy policy." /></div>
+            <div className="full"><TextField label="Privacy policy link" value={str('company.privacyUrl')} onChange={text('company.privacyUrl')} error={err('company.privacyUrl')} placeholder="https://yourcompany.com/privacy" hint="Shown in the customer app and needed for the app stores. Leave empty to use the built-in policy at your API address, /api/public/privacy." /></div>
           </div>
         </Card>
 

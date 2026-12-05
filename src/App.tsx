@@ -14,6 +14,7 @@ import Customers from './features/customers/Customers';
 import Drivers from './features/drivers/Drivers';
 import Events from './features/events/Events';
 import Login from './features/auth/Login';
+import { ChangePassword } from './features/auth/ChangePassword';
 import Offers from './features/offers/Offers';
 import Overview from './features/overview/Overview';
 import Payments from './features/payments/Payments';
@@ -49,6 +50,7 @@ function Portal() {
   const [page = 'overview', id] = useRoute();
   // Bumped when a new booking arrives so the sidebar counts refresh straight away.
   const [fresh, setFresh] = useState(0);
+  const [changingPassword, setChangingPassword] = useState(false);
   useEffect(() => {
     const on = () => setFresh((n) => n + 1);
     window.addEventListener(NEW_BOOKINGS_EVENT, on);
@@ -76,7 +78,8 @@ function Portal() {
 
   return (
     <Shell portal="Company admin" nav={nav} active={nav.some((n) => n.key === page) ? page : 'overview'} onNavigate={(k) => go(k)} title={title} sub={sub}
-      user={{ name: staff!.name, role: staff!.role === 'owner' ? 'Company owner' : staff!.role.replaceAll('_', ' ') }} onSignOut={signOut} actions={<BookingAlerts />}>
+      user={{ name: staff!.name, role: staff!.role === 'owner' ? 'Company owner' : staff!.role.replaceAll('_', ' ') }} onSignOut={signOut} onChangePassword={() => setChangingPassword(true)} actions={<BookingAlerts />}>
+      {changingPassword ? <ChangePassword onClose={() => setChangingPassword(false)} /> : null}
       {page === 'overview' ? <Overview /> : null}
       {page === 'bookings' ? (id === 'licence-checks' ? <Bookings key={id} initial={{ selfDrive: 'pending' }} /> : id ? <BookingDetail key={id} id={id} /> : <Bookings key="all" />) : null}
       {page === 'vehicles' ? (id ? <VehicleEditor key={id} id={id} /> : <Vehicles />) : null}
